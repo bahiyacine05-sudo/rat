@@ -42,8 +42,8 @@ on:
         type: string
 
 env:
-  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
 
 jobs:
   deploy-and-build:
@@ -73,8 +73,8 @@ jobs:
       # MODIFIED STEP: Check Telegram Configuration and STOP if missing
       - name: Check Telegram Configuration
         run: |
-          BOT_TOKEN="${{ env.TELEGRAM_BOT_TOKEN }}"
-          CHAT_ID="${{ env.TELEGRAM_CHAT_ID }}"
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           
           # Case 1: Both are missing
           if [ -z "$BOT_TOKEN" ] && [ -z "$CHAT_ID" ]; then
